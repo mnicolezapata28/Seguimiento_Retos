@@ -24,7 +24,7 @@ def lista(nombre, por_defecto=''):
 
 # --- Seguridad ---------------------------------------------------------------
 SECRET_KEY = variable('SECRET_KEY')
-DEBUG = os.getenv('DEBUG', 'False').lower() in ('1', 'true', 'yes')
+DEBUG = os.getenv('DJANGO_DEBUG', os.getenv('DEBUG', 'False')).lower() in ('1', 'true', 'yes')
 ALLOWED_HOSTS = lista('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 
 # --- Aplicaciones -----------------------------------------------------------
