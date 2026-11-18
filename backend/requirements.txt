@@ -2,7 +2,7 @@
 attrs==26.1.0
 Django==5.2.19
 django-cors-headers==4.9.0
-django-filter==26.2
+django-filter==25.2
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
 inflection==0.5.1
