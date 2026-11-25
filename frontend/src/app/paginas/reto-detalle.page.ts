@@ -29,7 +29,7 @@ import {
   IonToolbar,
   ToastController,
 } from '@ionic/angular';
-import { BehaviorSubject, catchError, of, switchMap } from 'rxjs';
+import { BehaviorSubject, catchError, map, of, switchMap } from 'rxjs';
 
 import { ETIQUETA_ESTADO } from '../core/modelos';
 import { RetosApi, mensajeError } from '../core/retos-api.service';
@@ -41,6 +41,7 @@ import {
   hoyIso,
 } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
+import { SimuladorSemanalComponent } from './simulador-semanal.component';
 
 @Component({
   selector: 'app-reto-detalle',
@@ -48,7 +49,7 @@ import { SeguimientoService } from '../core/seguimiento.service';
     AsyncPipe, ReactiveFormsModule, IonBackButton, IonBadge, IonButton, IonButtons, IonCard,
     IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
     IonInput, IonItem, IonLabel, IonList, IonNote, IonProgressBar, IonRange, IonSegment,
-    IonSegmentButton, IonText, IonTitle, IonToolbar,
+    IonSegmentButton, IonText, IonTitle, IonToolbar, SimuladorSemanalComponent,
   ],
   styles: `
     .semana-actual { --background: rgba(var(--ion-color-primary-rgb), 0.09); }
@@ -84,6 +85,7 @@ import { SeguimientoService } from '../core/seguimiento.service';
       <ion-segment [value]="vista()" (ionChange)="vista.set($any($event).detail.value)">
         <ion-segment-button value="semanas"><ion-label>Semanas</ion-label></ion-segment-button>
         <ion-segment-button value="avances"><ion-label>Avances</ion-label></ion-segment-button>
+        <ion-segment-button value="simulador"><ion-label>Simulador</ion-label></ion-segment-button>
       </ion-segment>
 
       @if (vista() === 'semanas') {
@@ -124,6 +126,12 @@ import { SeguimientoService } from '../core/seguimiento.service';
               </ion-item>
             }
           </ion-list>
+        }
+      } @else if (vista() === 'simulador') {
+        @if (semanaActiva$ | async; as semana) {
+          <app-simulador-semanal [semana]="semana"></app-simulador-semanal>
+        } @else {
+          <p>El simulador estará disponible cuando haya una semana en curso.</p>
         }
       } @else {
         <form [formGroup]="formAvance" (ngSubmit)="guardarAvance()">
@@ -171,10 +179,11 @@ export class RetoDetallePage {
   protected readonly etiqueta = ETIQUETA_SEMAFORO;
   protected readonly color = COLOR_SEMAFORO;
   protected readonly fechaCorta = fechaCorta;
-  protected readonly vista = signal<'semanas' | 'avances'>('semanas');
+  protected readonly vista = signal<'semanas' | 'avances' | 'simulador'>('semanas');
 
   protected readonly reto$ = this.api.obtenerReto(this.id).pipe(catchError(() => of(null)));
   protected readonly semanas$ = this.seguimiento.semanasDeReto$(this.id);
+  protected readonly semanaActiva$ = this.semanas$.pipe(map((semanas) => semanas.find((s) => s.editable)));
 
   private readonly recargarAvances$ = new BehaviorSubject<void>(undefined);
   protected readonly avances$ = this.recargarAvances$.pipe(
