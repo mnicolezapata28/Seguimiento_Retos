@@ -2,31 +2,30 @@
 
 Aplicación de seguimiento semanal con Ionic, Angular y Capacitor. Django y MySQL gestionan los retos, las tareas semanales y la bitácora.
 
-## Funcionalidad propia · Pasaporte de logros
+## Funcionalidad propia · Repetir reto
 
-Cada reto tiene un pasaporte con tres sellos. **Primer paso** se desbloquea al registrar un avance en la bitácora. **Mitad del camino** se desbloquea al llegar al 50 % en una semana. **Semana completa** se desbloquea al llegar al 100 % en una semana.
+**Repetir reto** permite retomar una meta sin volver a escribirla. El formulario copia el título y la descripción y propone comenzar hoy. Si el reto original tenía fecha de fin, sugiere una nueva con la misma duración. La idea se inspira en la función de duplicar tareas de Todoist. [Documentación de Todoist](https://www.todoist.com/es/help/todoist/features/introduction-to-tasks-080OAXric)
 
-1. Abre un reto y selecciona **Sellos**.
-2. Toca **Coleccionar** en un sello disponible. Verás la animación del sello y subirá el contador.
-3. Lee el requisito que aparece bajo un sello bloqueado para saber qué hacer después.
+1. Abre un reto y pulsa **Repetir reto**.
+2. Revisa la tarjeta con el reto de origen. Edita el nombre y las fechas del nuevo intento si lo necesitas.
+3. Pulsa **Crear nuevo intento**. Se abre un reto con sus propias semanas, que comienzan al 0 %, y una bitácora vacía.
 
-Por ejemplo, al anotar «Leí cinco páginas» en la bitácora, puedes coleccionar **Primer paso**. Django guarda el sello en MySQL para que se vea también al abrir el mismo reto desde Android.
+Por ejemplo, puedes repetir «Plan de lectura semanal» y cambiarle el nombre a «Plan de lectura de diciembre». Conservas la descripción y puedes registrar el avance de cada intento por separado.
 
 ### Archivos modificados
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) y [`pasaporte-logros.component.ts`](frontend/src/app/paginas/pasaporte-logros.component.ts) | Incorporan la pestaña **Sellos**, el contador y la animación de colección. |
-| [`modelos.ts`](frontend/src/app/core/modelos.ts) y [`retos-api.service.ts`](frontend/src/app/core/retos-api.service.ts) | Definen los datos que recibe la interfaz y las llamadas a la API del pasaporte. |
-| [`models.py`](backend/retos/models.py) y [`0003_selloreto.py`](backend/retos/migrations/0003_selloreto.py) | Guardan un ejemplar de cada sello por reto en MySQL. |
-| [`pasaporte.py`](backend/retos/pasaporte.py), [`serializers.py`](backend/retos/serializers.py) y [`views.py`](backend/retos/views.py) | Evalúan los requisitos y permiten consultar y coleccionar en `/api/retos/{id}/pasaporte/`. |
-| [`test_pasaporte.py`](backend/retos/test_pasaporte.py) | Prueba el bloqueo, la colección sin duplicados y los umbrales de 50 % y 100 %. |
+| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) y [`app.routes.ts`](frontend/src/app/app.routes.ts) | Añaden el botón y la ruta de repetición. |
+| [`reto-form.page.ts`](frontend/src/app/paginas/reto-form.page.ts) | Carga el reto de origen y reutiliza el formulario para crear el nuevo intento. |
+| [`repetir-reto.ts`](frontend/src/app/core/repetir-reto.ts) | Prepara el nombre, la descripción y las fechas sugeridas. |
+| [`repetir-reto.spec.ts`](frontend/src/app/core/repetir-reto.spec.ts) | Prueba la duración entre meses, las fechas opcionales y el límite del título. |
 
 ### Capturas
 
 | Web | Android · Pixel 6 |
 | --- | --- |
-| ![Primer sello coleccionado en la web](documentacion/evidencias/frontend/08-pasaporte-web.png) | ![Colección compartida vista en Android](documentacion/evidencias/frontend/08-pasaporte-android.png) |
+| ![Formulario del nuevo intento en la web](documentacion/evidencias/frontend/08-repetir-web.png) | ![Formulario del nuevo intento en Android](documentacion/evidencias/frontend/08-repetir-android.png) |
 
 ## Ejecutar y comprobar
 
@@ -52,4 +51,4 @@ npm.cmd test -- --watch=false
 npx.cmd cap sync android
 ```
 
-La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba del pasaporte. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
+La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba de **Repetir reto**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)

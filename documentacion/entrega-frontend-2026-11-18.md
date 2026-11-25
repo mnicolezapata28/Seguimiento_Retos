@@ -18,9 +18,9 @@ El 24 de noviembre se reprodujo el cierre en el Pixel 6 con el reto «Leer 10 li
 
 ## Funcionalidad propia · 24 de noviembre de 2026
 
-En **Sellos**, el estudiante colecciona logros al registrar un primer avance, llegar al 50 % o alcanzar el 100 % en una semana. El sello queda guardado en MySQL y se puede consultar desde web y Android.
+En **Repetir reto**, el estudiante toma un reto existente como punto de partida. El formulario rellena el título, la descripción y las fechas sugeridas. Al guardarlo, Django crea otro reto con semanas al 0 % y una bitácora vacía.
 
-Pasaron las cinco pruebas de Django de la guía y dos del pasaporte. Angular compiló y pasaron sus ocho pruebas. En el ejemplo se coleccionó **Primer paso** en la web y se comprobó que aparecía en Android. Desde el Pixel 6 se añadió **Mitad del camino**. [Captura web](evidencias/frontend/08-pasaporte-web.png) · [Captura Android](evidencias/frontend/08-pasaporte-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--pasaporte-de-logros)
+Pasaron las cinco pruebas de Django de la guía y siete en total. Angular compiló y pasaron diez pruebas, incluidas dos sobre el nuevo intento. El flujo se comprobó en la web y en el Pixel 6 con «Plan de lectura semanal». [Captura web](evidencias/frontend/08-repetir-web.png) · [Captura Android](evidencias/frontend/08-repetir-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--repetir-reto)
 
 ## Flujos reactivos
 

@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonBackButton,
   IonBadge,
@@ -15,6 +15,7 @@ import {
   IonCardTitle,
   IonContent,
   IonHeader,
+  IonIcon,
   IonInput,
   IonItem,
   IonLabel,
@@ -29,6 +30,7 @@ import {
   IonToolbar,
   ToastController,
 } from '@ionic/angular';
+import { repeatOutline } from 'ionicons/icons';
 import { BehaviorSubject, catchError, of, switchMap } from 'rxjs';
 
 import { ETIQUETA_ESTADO } from '../core/modelos';
@@ -41,7 +43,6 @@ import {
   hoyIso,
 } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
-import { PasaporteLogrosComponent } from './pasaporte-logros.component';
 
 @Component({
   selector: 'app-reto-detalle',
@@ -49,11 +50,14 @@ import { PasaporteLogrosComponent } from './pasaporte-logros.component';
     AsyncPipe, ReactiveFormsModule, IonBackButton, IonBadge, IonButton, IonButtons, IonCard,
     IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
     IonInput, IonItem, IonLabel, IonList, IonNote, IonProgressBar, IonRange, IonSegment,
-    IonSegmentButton, IonText, IonTitle, IonToolbar, PasaporteLogrosComponent,
+    IonSegmentButton, IonText, IonTitle, IonToolbar, IonIcon, RouterLink,
   ],
   styles: `
     .semana-actual { --background: rgba(var(--ion-color-primary-rgb), 0.09); }
     ion-progress-bar { margin-top: 6px; }
+    .repetir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: rgba(var(--ion-color-primary-rgb), .07); padding: 8px 12px; }
+    .repetir p { flex: 1 1 130px; margin: 0; }
   `,
   template: `
     <ion-header>
@@ -77,6 +81,13 @@ import { PasaporteLogrosComponent } from './pasaporte-logros.component';
           @if (reto.descripcion) {
             <ion-card-content>{{ reto.descripcion }}</ion-card-content>
           }
+          <div class="repetir">
+            <p>Usa este reto para empezar otro intento.</p>
+            <ion-button size="small" [routerLink]="['/retos', reto.id, 'repetir']">
+              <ion-icon slot="start" [icon]="iconoRepetir" aria-hidden="true"></ion-icon>
+              Repetir reto
+            </ion-button>
+          </div>
         </ion-card>
       } @else {
         <ion-text color="medium"><p>Cargando reto…</p></ion-text>
@@ -85,7 +96,6 @@ import { PasaporteLogrosComponent } from './pasaporte-logros.component';
       <ion-segment [value]="vista()" (ionChange)="vista.set($any($event).detail.value)">
         <ion-segment-button value="semanas"><ion-label>Semanas</ion-label></ion-segment-button>
         <ion-segment-button value="avances"><ion-label>Avances</ion-label></ion-segment-button>
-        <ion-segment-button value="sellos"><ion-label>Sellos</ion-label></ion-segment-button>
       </ion-segment>
 
       @if (vista() === 'semanas') {
@@ -127,8 +137,6 @@ import { PasaporteLogrosComponent } from './pasaporte-logros.component';
             }
           </ion-list>
         }
-      } @else if (vista() === 'sellos') {
-        <app-pasaporte-logros [retoId]="id"></app-pasaporte-logros>
       } @else {
         <form [formGroup]="formAvance" (ngSubmit)="guardarAvance()">
           <ion-list>
@@ -175,7 +183,8 @@ export class RetoDetallePage {
   protected readonly etiqueta = ETIQUETA_SEMAFORO;
   protected readonly color = COLOR_SEMAFORO;
   protected readonly fechaCorta = fechaCorta;
-  protected readonly vista = signal<'semanas' | 'avances' | 'sellos'>('semanas');
+  protected readonly iconoRepetir = repeatOutline;
+  protected readonly vista = signal<'semanas' | 'avances'>('semanas');
 
   protected readonly reto$ = this.api.obtenerReto(this.id).pipe(catchError(() => of(null)));
   protected readonly semanas$ = this.seguimiento.semanasDeReto$(this.id);

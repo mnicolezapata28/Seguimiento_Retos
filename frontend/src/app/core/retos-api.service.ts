@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { EMPTY, Observable, expand, reduce } from 'rxjs';
 
 import { urlApi } from './api.config';
-import { Avance, NuevoAvance, NuevoReto, Pagina, Reto, SelloPasaporte, TareaSemanal } from './modelos';
+import { Avance, NuevoAvance, NuevoReto, Pagina, Reto, TareaSemanal } from './modelos';
 
 /** Solo habla con el backend. No guarda estado: eso es tarea de SeguimientoService. */
 @Injectable({ providedIn: 'root' })
@@ -25,14 +25,6 @@ export class RetosApi {
 
   generarSemanas(id: number): Observable<{ creadas: number }> {
     return this.http.post<{ creadas: number }>(`${this.base}/retos/${id}/generar-semanas/`, {});
-  }
-
-  obtenerPasaporte(retoId: number): Observable<SelloPasaporte[]> {
-    return this.http.get<SelloPasaporte[]>(`${this.base}/retos/${retoId}/pasaporte/`);
-  }
-
-  coleccionarSello(retoId: number, codigo: SelloPasaporte['codigo']): Observable<SelloPasaporte[]> {
-    return this.http.post<SelloPasaporte[]>(`${this.base}/retos/${retoId}/pasaporte/`, { codigo });
   }
 
   listarTareas(): Observable<TareaSemanal[]> {

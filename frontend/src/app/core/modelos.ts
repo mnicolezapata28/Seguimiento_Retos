@@ -37,14 +37,6 @@ export interface Avance {
 
 export type NuevoAvance = Omit<Avance, 'id' | 'creado'>;
 
-export interface SelloPasaporte {
-  codigo: 'primer-avance' | 'mitad' | 'semana-completa';
-  nombre: string;
-  requisito: string;
-  coleccionado: boolean;
-  desbloqueado: boolean;
-}
-
 export interface TareaSemanal {
   id: number;
   reto: number;
