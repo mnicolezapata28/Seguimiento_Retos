@@ -1,4 +1,10 @@
-import { proyectarSemana } from './proyeccion-semanal';
+import { avanceTrasDias, proyectarSemana } from './proyeccion-semanal';
+
+describe('avanceTrasDias', () => {
+  it('acumula el ritmo por cada día seleccionado y se detiene al llegar a la meta', () => {
+    expect([1, 2, 3].map((dia) => avanceTrasDias(20, 30, dia))).toEqual([50, 80, 100]);
+  });
+});
 
 describe('proyectarSemana', () => {
   it('redondea hacia arriba el ritmo necesario y limita la proyección a 100 %', () => {

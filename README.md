@@ -4,22 +4,22 @@ Aplicación de seguimiento semanal con Ionic, Angular y Capacitor. Django y MySQ
 
 ## Funcionalidad propia · Simulador de recuperación semanal
 
-El simulador ayuda a planificar cómo llegar al 100 % antes del cierre. Toma el avance registrado de la semana en curso y permite elegir las fechas en las que se puede trabajar. Calcula el ritmo mínimo en puntos porcentuales por día y actualiza el cierre previsto y los puntos faltantes al cambiar el ritmo de prueba.
+El simulador ayuda a planificar cómo llegar al 100 % antes del cierre. Toma el avance registrado de la semana en curso y permite elegir las fechas en las que se puede trabajar. Calcula el ritmo mínimo en puntos porcentuales por día y actualiza el cierre previsto, los puntos faltantes y la ruta día por día al cambiar el ritmo de prueba.
 
 1. Abre un reto y selecciona **Simulador**.
 2. Toca las fechas para incluirlas o excluirlas. Los botones rellenos indican los días disponibles.
 3. Ajusta **Ritmo de prueba** para comparar escenarios. **Usar ritmo mínimo** recupera el cálculo automático.
 
-Por ejemplo, si la semana está al 0 % y quedan dos días disponibles, el ritmo mínimo es de 50 puntos por día. Con 30 puntos por día, la proyección es del 60 % y faltan 40 puntos para cumplir la meta. Los escenarios son temporales y el porcentaje registrado se sigue gestionando en **Semanas**.
+Por ejemplo, si la semana está al 0 % y quedan dos días disponibles, el ritmo mínimo es de 50 puntos por día. Con 30 puntos por día, la ruta muestra 30 % al terminar el primer día y 60 % al terminar el segundo. Faltan 40 puntos para cumplir la meta. Los escenarios son temporales y el porcentaje registrado se sigue gestionando en **Semanas**.
 
 ### Archivos modificados
 
 | Archivo | Responsabilidad |
 | --- | --- |
 | [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Incorpora la pestaña **Simulador** y toma la semana activa del flujo de seguimiento. |
-| [`simulador-semanal.component.ts`](frontend/src/app/paginas/simulador-semanal.component.ts) | Presenta las fechas, los controles y el cálculo reactivo mediante señales de Angular. |
-| [`proyeccion-semanal.ts`](frontend/src/app/core/proyeccion-semanal.ts) | Calcula el ritmo mínimo, el cierre previsto y los puntos faltantes. |
-| [`proyeccion-semanal.spec.ts`](frontend/src/app/core/proyeccion-semanal.spec.ts) | Verifica el redondeo, el último día de la semana, el ritmo insuficiente y la ausencia de días disponibles. |
+| [`simulador-semanal.component.ts`](frontend/src/app/paginas/simulador-semanal.component.ts) | Presenta las fechas, los controles y la ruta diaria con señales de Angular. |
+| [`proyeccion-semanal.ts`](frontend/src/app/core/proyeccion-semanal.ts) | Calcula el ritmo mínimo, el avance acumulado, el cierre previsto y los puntos faltantes. |
+| [`proyeccion-semanal.spec.ts`](frontend/src/app/core/proyeccion-semanal.spec.ts) | Prueba la acumulación diaria, el redondeo, el último día, el ritmo insuficiente y la ausencia de días disponibles. |
 
 ### Capturas
 

@@ -4,7 +4,7 @@ import {
   IonProgressBar, IonRange,
 } from '@ionic/angular';
 
-import { proyectarSemana } from '../core/proyeccion-semanal';
+import { avanceTrasDias, proyectarSemana } from '../core/proyeccion-semanal';
 import { META, SemanaEvaluada, fechaCorta } from '../core/semaforo';
 
 @Component({
@@ -17,6 +17,9 @@ import { META, SemanaEvaluada, fechaCorta } from '../core/semaforo';
     ion-card { margin: 12px 8px; }
     .dias { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
     .resultado { display: grid; gap: 4px; margin-top: 12px; }
+    .ruta { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 6px 0 0; list-style: none; }
+    .ruta li { display: grid; padding: 4px 10px; border-radius: 8px; background: rgba(var(--ion-color-primary-rgb), 0.09); }
+    .ruta strong { color: var(--ion-color-primary); }
   `,
   template: `
     <ion-card>
@@ -57,6 +60,14 @@ import { META, SemanaEvaluada, fechaCorta } from '../core/semaforo';
             <ion-progress-bar aria-label="Avance proyectado" [value]="proyeccion().cierre / meta"
               [color]="proyeccion().faltante === 0 ? 'success' : 'primary'"></ion-progress-bar>
           </div>
+          @if (ruta().length) {
+            <p class="resultado"><strong>Ruta día por día</strong></p>
+            <ol class="ruta" aria-label="Avance acumulado por fecha">
+              @for (paso of ruta(); track paso.dia) {
+                <li><span>{{ fechaCorta(paso.dia) }}</span><strong>{{ paso.avance }} %</strong></li>
+              }
+            </ol>
+          }
         } @else {
           <p>Ya alcanzaste la meta de esta semana.</p>
         }
@@ -82,9 +93,21 @@ export class SimuladorSemanalComponent {
     });
   });
 
-  protected readonly proyeccion = computed(() => {
-    const disponibles = this.dias().filter((dia) => !this.diasExcluidos().has(dia)).length;
-    return proyectarSemana(this.semana().porcentaje, disponibles, this.ritmo());
+  private readonly diasDisponibles = computed(() =>
+    this.dias().filter((dia) => !this.diasExcluidos().has(dia)),
+  );
+
+  protected readonly proyeccion = computed(() =>
+    proyectarSemana(this.semana().porcentaje, this.diasDisponibles().length, this.ritmo()),
+  );
+
+  protected readonly ruta = computed(() => {
+    const avance = this.semana().porcentaje;
+    const { ritmoDiario } = this.proyeccion();
+    return this.diasDisponibles().map((dia, indice) => ({
+      dia,
+      avance: avanceTrasDias(avance, ritmoDiario, indice + 1),
+    }));
   });
 
   protected alternarDia(dia: string): void {

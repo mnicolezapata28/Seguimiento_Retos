@@ -18,9 +18,9 @@ El 24 de noviembre se reprodujo el cierre en el Pixel 6 con el reto «Leer 10 li
 
 ## Funcionalidad propia · 24 de noviembre de 2026
 
-En **Simulador**, el estudiante elige los días disponibles y ajusta el ritmo de trabajo para estimar el cierre de la semana. En el escenario de las capturas, la semana 8 tiene 0 % registrado. Dos días a 30 puntos porcentuales por día proyectan un cierre del 60 %. La app indica que faltan 40 puntos y calcula un ritmo mínimo de 50 puntos por día para alcanzar la meta.
+En **Simulador**, el estudiante elige los días disponibles y ajusta el ritmo de trabajo para estimar el cierre de la semana. En el escenario de las capturas, la semana 8 tiene 0 % registrado. Dos días a 30 puntos porcentuales por día muestran una ruta del 30 % al 60 %. La app indica que faltan 40 puntos y calcula un ritmo mínimo de 50 puntos por día para alcanzar la meta.
 
-La compilación de Angular terminó y pasaron 12 pruebas, incluidas cuatro del cálculo del simulador. Se comprobó el escenario en la web y en la APK instalada en el Pixel 6. [Captura web](evidencias/frontend/08-simulador-web.png) · [Captura Android](evidencias/frontend/08-simulador-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--simulador-de-recuperación-semanal)
+La compilación de Angular terminó y pasaron 13 pruebas, incluidas cinco del cálculo del simulador. Se comprobó el escenario en la web y en la APK instalada en el Pixel 6. [Captura web](evidencias/frontend/08-simulador-web.png) · [Captura Android](evidencias/frontend/08-simulador-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--simulador-de-recuperación-semanal)
 
 ## Flujos reactivos
 
