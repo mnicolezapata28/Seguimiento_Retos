@@ -2,14 +2,16 @@ from django.db import transaction
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import mixins, serializers, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.generics import get_object_or_404
 from rest_framework.response import Response
 
 from .models import Avance, Reto, SelloReto, TareaSemanal
 from .pasaporte import pasaporte_del_reto
+from .recompensas import aplicar_recompensa, estado_recompensas
 from .semanas import crear_tareas_semanales
 from .serializers import (
-    AvanceSerializer, ColeccionarSelloSerializer, RetoSerializer, SelloPasaporteSerializer,
-    TareaSemanalSerializer,
+    AvanceSerializer, ColeccionarSelloSerializer, EstadoRecompensasSerializer,
+    RecompensaOperacionSerializer, RetoSerializer, SelloPasaporteSerializer, TareaSemanalSerializer,
 )
 
 
@@ -54,6 +56,21 @@ class RetoViewSet(viewsets.ModelViewSet):
             raise serializers.ValidationError({'codigo': 'Todavía no cumples el requisito de este sello.'})
         SelloReto.objects.get_or_create(reto=reto, codigo=codigo)
         return Response(pasaporte_del_reto(reto))
+
+    @extend_schema(responses=EstadoRecompensasSerializer)
+    @action(detail=True, methods=['get'])
+    def recompensas(self, request, pk=None):
+        return Response(estado_recompensas(self.get_object()))
+
+    @extend_schema(request=RecompensaOperacionSerializer, responses=EstadoRecompensasSerializer)
+    @recompensas.mapping.post
+    @transaction.atomic
+    def modificar_recompensas(self, request, pk=None):
+        reto = get_object_or_404(self.get_queryset().select_for_update(), pk=pk)
+        self.check_object_permissions(request, reto)
+        operacion = RecompensaOperacionSerializer(data=request.data)
+        operacion.is_valid(raise_exception=True)
+        return Response(aplicar_recompensa(reto, operacion.validated_data))
 
 
 class AvanceViewSet(viewsets.ModelViewSet):

@@ -26,26 +26,26 @@ Por ejemplo, elige la semana 7 de «Plan de lectura semanal». La tarjeta muestr
 | --- | --- |
 | ![Tarjeta y copia del resumen en la web](documentacion/evidencias/frontend/08-resumen-web.png) | ![Tarjeta y copia del resumen en Android](documentacion/evidencias/frontend/08-resumen-android.png) |
 
-## Funcionalidad propia · Plan B
+## Funcionalidad propia · Recompensas
 
-Cada reto puede guardar una alternativa más pequeña para los días difíciles. Por ejemplo, «Si hoy no puedo leer un capítulo, leo cinco páginas».
+Cada reto tiene una colección de monedas y un premio elegido por ti. Puedes ganar una moneda por día al registrar un avance de hoy con un porcentaje mayor que cero. El premio cuesta tres monedas.
 
-1. Abre un reto, toca **Plan B**, escribe tu alternativa y pulsa **Guardar Plan B**.
-2. Cuando hagas esa alternativa, pulsa **Usar Plan B**. La app coloca el texto en **Avances**.
-3. Revisa la nota y el porcentaje que registras. Pulsa **Registrar avance** para añadirla a la bitácora.
+1. Abre un reto, entra en **Premios** y guarda un premio personal, por ejemplo «Ver un episodio».
+2. Registra un avance de hoy en **Avances**. Vuelve a **Premios** y toca **Ganar moneda**.
+3. Cuando reúnas tres monedas, toca **Canjear premio**. La app descuenta las monedas y confirma el canje.
 
-El Plan B se guarda con el reto en MySQL y está disponible en web y Android. Así puedes tener una alternativa distinta para cada reto y registrar lo que realmente hiciste.
+MySQL guarda el saldo y el premio de cada reto. Los cambios aparecen al abrir el mismo reto desde web o Android.
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [`plan-b.component.ts`](frontend/src/app/paginas/plan-b.component.ts) y [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Editan la alternativa y la llevan al formulario de avances. |
-| [`modelos.ts`](frontend/src/app/core/modelos.ts) y [`retos-api.service.ts`](frontend/src/app/core/retos-api.service.ts) | Leen y guardan `plan_b` en la API del reto. |
-| [`models.py`](backend/retos/models.py), [`serializers.py`](backend/retos/serializers.py) y [`0004_reto_plan_b.py`](backend/retos/migrations/0004_reto_plan_b.py) | Guardan y validan el Plan B de cada reto. |
-| [`test_plan_b.py`](backend/retos/test_plan_b.py) | Verifica el guardado, el límite de longitud y la separación entre retos. |
+| [`recompensas.component.ts`](frontend/src/app/paginas/recompensas.component.ts) y [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Muestran **Premios**, el saldo y las acciones de guardar, ganar y canjear. |
+| [`modelos.ts`](frontend/src/app/core/modelos.ts) y [`retos-api.service.ts`](frontend/src/app/core/retos-api.service.ts) | Definen las llamadas a `/api/retos/{id}/recompensas/`. |
+| [`models.py`](backend/retos/models.py), [`serializers.py`](backend/retos/serializers.py), [`views.py`](backend/retos/views.py) y [`recompensas.py`](backend/retos/recompensas.py) | Guardan las recompensas y validan el avance de hoy y el saldo antes de cambiarlo. |
+| [`test_recompensas.py`](backend/retos/test_recompensas.py) | Prueba que solo se gana una moneda al día y que el canje cuesta tres. |
 
 | Web | Android · Pixel 6 |
 | --- | --- |
-| ![Alternativa guardada en la web](documentacion/evidencias/frontend/09-plan-b-web.png) | ![Alternativa visible en Android](documentacion/evidencias/frontend/09-plan-b-android.png) |
+| ![Tres monedas disponibles en web](documentacion/evidencias/frontend/09-premios-web.png) | ![Premio canjeado en Android](documentacion/evidencias/frontend/09-premios-android.png) |
 
 ## Ejecutar y comprobar
 
@@ -71,4 +71,4 @@ npm.cmd test -- --watch=false
 npx.cmd cap sync android
 ```
 
-La guía base quedó en el commit `a3e3524`. El informe reúne las evidencias de la guía, la **Tarjeta de progreso** y **Plan B**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
+La guía base quedó en el commit `a3e3524`. El informe reúne las evidencias de la guía, la **Tarjeta de progreso** y **Recompensas**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)

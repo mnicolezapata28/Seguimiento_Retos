@@ -15,6 +15,27 @@ class SelloPasaporteSerializer(ColeccionarSelloSerializer):
     desbloqueado = serializers.BooleanField()
 
 
+class RecompensaOperacionSerializer(serializers.Serializer):
+    accion = serializers.ChoiceField(choices=['guardar-premio', 'ganar', 'canjear'])
+    premio = serializers.CharField(max_length=80, allow_blank=True, required=False)
+    saldo_esperado = serializers.IntegerField(min_value=0, required=False)
+
+    def validate(self, datos):
+        if datos['accion'] == 'guardar-premio' and 'premio' not in datos:
+            raise serializers.ValidationError({'premio': 'Escribe el nombre del premio.'})
+        if datos['accion'] == 'canjear' and 'saldo_esperado' not in datos:
+            raise serializers.ValidationError({'saldo_esperado': 'Indica el saldo que quieres canjear.'})
+        return datos
+
+
+class EstadoRecompensasSerializer(serializers.Serializer):
+    monedas = serializers.IntegerField()
+    costo = serializers.IntegerField()
+    premio = serializers.CharField(allow_blank=True)
+    avance_hoy = serializers.BooleanField()
+    moneda_hoy = serializers.BooleanField()
+
+
 class AvanceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Avance

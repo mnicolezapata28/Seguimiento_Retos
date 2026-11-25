@@ -11,6 +11,9 @@ class Reto(models.Model):
     titulo = models.CharField(max_length=150)
     descripcion = models.TextField(blank=True)
     plan_b = models.CharField(max_length=200, blank=True, default='')
+    premio = models.CharField(max_length=80, blank=True, default='')
+    monedas = models.PositiveIntegerField(default=0)
+    ultima_moneda = models.DateField(null=True, blank=True)
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField(null=True, blank=True)
     estado = models.CharField(

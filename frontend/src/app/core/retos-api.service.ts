@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { EMPTY, Observable, expand, reduce } from 'rxjs';
 
 import { urlApi } from './api.config';
-import { Avance, NuevoAvance, NuevoReto, Pagina, Reto, TareaSemanal } from './modelos';
+import { Avance, EstadoRecompensas, NuevoAvance, NuevoReto, OperacionRecompensas, Pagina, Reto, TareaSemanal } from './modelos';
 
 /** Solo habla con el backend. No guarda estado: eso es tarea de SeguimientoService. */
 @Injectable({ providedIn: 'root' })
@@ -19,8 +19,12 @@ export class RetosApi {
     return this.http.get<Reto>(`${this.base}/retos/${id}/`);
   }
 
-  guardarPlanB(id: number, plan: string): Observable<Reto> {
-    return this.http.patch<Reto>(`${this.base}/retos/${id}/`, { plan_b: plan });
+  obtenerRecompensas(id: number): Observable<EstadoRecompensas> {
+    return this.http.get<EstadoRecompensas>(`${this.base}/retos/${id}/recompensas/`);
+  }
+
+  modificarRecompensas(id: number, operacion: OperacionRecompensas): Observable<EstadoRecompensas> {
+    return this.http.post<EstadoRecompensas>(`${this.base}/retos/${id}/recompensas/`, operacion);
   }
 
   crearReto(datos: NuevoReto): Observable<Reto> {

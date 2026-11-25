@@ -10,7 +10,6 @@ export interface Reto {
   id: number;
   titulo: string;
   descripcion: string;
-  plan_b: string;
   fecha_inicio: string; // 'AAAA-MM-DD'
   fecha_fin: string | null;
   estado: EstadoReto;
@@ -37,6 +36,19 @@ export interface Avance {
 }
 
 export type NuevoAvance = Omit<Avance, 'id' | 'creado'>;
+
+export interface EstadoRecompensas {
+  monedas: number;
+  costo: number;
+  premio: string;
+  avance_hoy: boolean;
+  moneda_hoy: boolean;
+}
+
+export type OperacionRecompensas =
+  | { accion: 'guardar-premio'; premio: string }
+  | { accion: 'ganar' }
+  | { accion: 'canjear'; saldo_esperado: number };
 
 export interface TareaSemanal {
   id: number;

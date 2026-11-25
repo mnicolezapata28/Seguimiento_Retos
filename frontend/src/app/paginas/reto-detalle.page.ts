@@ -42,7 +42,7 @@ import {
 } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
 import { TarjetaProgresoComponent } from './tarjeta-progreso.component';
-import { PlanBComponent } from './plan-b.component';
+import { RecompensasComponent } from './recompensas.component';
 
 @Component({
   selector: 'app-reto-detalle',
@@ -50,7 +50,7 @@ import { PlanBComponent } from './plan-b.component';
     AsyncPipe, ReactiveFormsModule, IonBackButton, IonBadge, IonButton, IonButtons, IonCard,
     IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
     IonInput, IonItem, IonLabel, IonList, IonNote, IonProgressBar, IonRange, IonSegment,
-    IonSegmentButton, IonText, IonTitle, IonToolbar, TarjetaProgresoComponent, PlanBComponent,
+    IonSegmentButton, IonText, IonTitle, IonToolbar, TarjetaProgresoComponent, RecompensasComponent,
   ],
   styles: `
     .semana-actual { --background: rgba(var(--ion-color-primary-rgb), 0.09); }
@@ -89,7 +89,7 @@ import { PlanBComponent } from './plan-b.component';
         <ion-segment-button value="semanas"><ion-label>Semanas</ion-label></ion-segment-button>
         <ion-segment-button value="avances"><ion-label>Avances</ion-label></ion-segment-button>
         <ion-segment-button value="resumen"><ion-label>Resumen</ion-label></ion-segment-button>
-        <ion-segment-button value="plan-b"><ion-label>Plan B</ion-label></ion-segment-button>
+        <ion-segment-button value="premios"><ion-label>Premios</ion-label></ion-segment-button>
       </ion-segment>
 
       @if (vista() === 'semanas') {
@@ -135,10 +135,8 @@ import { PlanBComponent } from './plan-b.component';
         @if (reto && (semanas$ | async); as semanas) {
           <app-tarjeta-progreso [titulo]="reto.titulo" [semanas]="semanas"></app-tarjeta-progreso>
         }
-      } @else if (vista() === 'plan-b') {
-        @if (reto) {
-          <app-plan-b [reto]="reto" (guardado)="recargarReto$.next()" (usar)="llevarPlanB($event)"></app-plan-b>
-        }
+      } @else if (vista() === 'premios') {
+        <app-recompensas [retoId]="id" (irAAvances)="vista.set('avances')"></app-recompensas>
       } @else {
         <form [formGroup]="formAvance" (ngSubmit)="guardarAvance()">
           <ion-list>
@@ -185,12 +183,9 @@ export class RetoDetallePage {
   protected readonly etiqueta = ETIQUETA_SEMAFORO;
   protected readonly color = COLOR_SEMAFORO;
   protected readonly fechaCorta = fechaCorta;
-  protected readonly vista = signal<'semanas' | 'avances' | 'resumen' | 'plan-b'>('semanas');
+  protected readonly vista = signal<'semanas' | 'avances' | 'resumen' | 'premios'>('semanas');
 
-  protected readonly recargarReto$ = new BehaviorSubject<void>(undefined);
-  protected readonly reto$ = this.recargarReto$.pipe(
-    switchMap(() => this.api.obtenerReto(this.id).pipe(catchError(() => of(null)))),
-  );
+  protected readonly reto$ = this.api.obtenerReto(this.id).pipe(catchError(() => of(null)));
   protected readonly semanas$ = this.seguimiento.semanasDeReto$(this.id);
 
   private readonly recargarAvances$ = new BehaviorSubject<void>(undefined);
@@ -240,16 +235,6 @@ export class RetoDetallePage {
         },
         error: (e) => void this.mostrar(mensajeError(e), 'danger'),
       });
-  }
-
-  protected llevarPlanB(plan: string): void {
-    const descripcion = this.formAvance.controls.descripcion;
-    if (!descripcion.value.trim()) {
-      descripcion.setValue(`Plan B: ${plan}`);
-    } else if (descripcion.value !== `Plan B: ${plan}`) {
-      void this.mostrar('Guarda tu avance pendiente antes de usar el Plan B.', 'danger');
-    }
-    this.vista.set('avances');
   }
 
   private async mostrar(mensaje: string, color: 'success' | 'danger'): Promise<void> {

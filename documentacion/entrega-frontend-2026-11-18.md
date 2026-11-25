@@ -16,13 +16,13 @@ La aplicación usa el mismo código Angular e Ionic en Chrome y en Android. Perm
 
 El 24 de noviembre se reprodujo el cierre en el Pixel 6 con el reto «Leer 10 libros». El emulador mostró el aviso de la semana 7 y la página de alertas. Se repitió el `PATCH` contra esa semana y Django devolvió `HTTP 400` indicando que estaba cerrada. [Aviso en Android](evidencias/frontend/05-android-aviso-rojo.png) · [Alertas en Android](evidencias/frontend/05-android-alertas.png)
 
-## Funcionalidad propia · 24 de noviembre de 2026
+## Funcionalidades propias
 
 En **Resumen**, el estudiante elige una semana y obtiene una tarjeta con el nombre del reto, las fechas, el porcentaje y el estado. El botón **Copiar resumen** prepara esos datos como texto para pegarlos en un informe o mensaje.
 
-Pasaron las cinco pruebas de Django de la guía y ocho en total. Angular compiló y pasaron nueve pruebas, incluida la del texto copiado. En la web y el Pixel 6 se eligió la semana 7 de «Plan de lectura semanal» y se copió el resumen del 50 %. [Captura web](evidencias/frontend/08-resumen-web.png) · [Captura Android](evidencias/frontend/08-resumen-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--tarjeta-de-progreso)
+Pasaron las cinco pruebas de Django de la guía y diez en total. Angular compiló y pasaron nueve pruebas, incluida la del texto copiado. En la web y el Pixel 6 se eligió la semana 7 de «Plan de lectura semanal» y se copió el resumen del 50 %. [Captura web](evidencias/frontend/08-resumen-web.png) · [Captura Android](evidencias/frontend/08-resumen-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--tarjeta-de-progreso)
 
-En **Plan B**, el estudiante guarda una alternativa para cuando su meta habitual es difícil de cumplir. El botón **Usar Plan B** prepara una nota en **Avances** que el estudiante puede revisar y registrar. El ejemplo consiste en leer cinco páginas si ese día no alcanza para leer un capítulo. [Captura web](evidencias/frontend/09-plan-b-web.png) · [Captura Android](evidencias/frontend/09-plan-b-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--plan-b)
+En **Premios**, el estudiante puede recoger una moneda por día después de registrar un avance de hoy con un porcentaje mayor que cero. Tres monedas se pueden canjear por un premio que elija. Se probaron la tercera moneda en la web y su canje desde Android con el premio «Ver un episodio». [Captura web](evidencias/frontend/09-premios-web.png) · [Captura Android](evidencias/frontend/09-premios-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--recompensas)
 
 ## Flujos reactivos
 
