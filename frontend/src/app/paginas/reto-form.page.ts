@@ -1,14 +1,12 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   IonBackButton,
   IonButton,
   IonButtons,
   IonContent,
   IonHeader,
-  IonIcon,
   IonInput,
   IonItem,
   IonList,
@@ -21,11 +19,9 @@ import {
   IonToolbar,
   ToastController,
 } from '@ionic/angular';
-import { repeatOutline } from 'ionicons/icons';
 
 import { EstadoReto } from '../core/modelos';
 import { RetosApi, mensajeError } from '../core/retos-api.service';
-import { prepararCopia } from '../core/repetir-reto';
 import { hoyIso } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
 
@@ -34,41 +30,20 @@ import { SeguimientoService } from '../core/seguimiento.service';
   imports: [
     ReactiveFormsModule, IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonInput,
     IonItem, IonList, IonNote, IonSelect, IonSelectOption, IonText, IonTextarea, IonTitle,
-    IonToolbar, IonIcon,
+    IonToolbar,
   ],
-  styles: `
-    .origen { display: flex; align-items: flex-start; gap: 12px; margin: 12px;
-      padding: 16px; border-radius: 14px; background: rgba(var(--ion-color-primary-rgb), .09); }
-    .origen ion-icon { color: var(--ion-color-primary); font-size: 24px; flex-shrink: 0; }
-    .origen strong { display: block; margin: 2px 0 6px; }
-    .origen p { margin: 0; }
-  `,
   template: `
     <ion-header>
       <ion-toolbar color="primary">
         <ion-buttons slot="start">
-          <ion-back-button [defaultHref]="rutaRegreso"></ion-back-button>
+          <ion-back-button defaultHref="/retos"></ion-back-button>
         </ion-buttons>
-        <ion-title>{{ idOrigen ? 'Repetir reto' : 'Nuevo reto' }}</ion-title>
+        <ion-title>Nuevo reto</ion-title>
       </ion-toolbar>
     </ion-header>
 
     <ion-content class="ion-padding">
-      @if (cargandoOrigen()) {
-        <p role="status">Cargando el reto de origen…</p>
-      } @else if (errorOrigen(); as error) {
-        <p role="alert">{{ error }}</p>
-      } @else if (tituloOrigen(); as titulo) {
-        <div class="origen">
-          <ion-icon [icon]="iconoRepetir" aria-hidden="true"></ion-icon>
-          <div>
-            <p>Nuevo intento de</p>
-            <strong>{{ titulo }}</strong>
-            <p>Revisa las fechas antes de guardar. Las semanas del nuevo intento comienzan en 0 %.</p>
-          </div>
-        </div>
-      }
-      <form [formGroup]="form" (ngSubmit)="guardar()" [hidden]="cargandoOrigen() || !!errorOrigen()">
+      <form [formGroup]="form" (ngSubmit)="guardar()">
         <ion-list>
           <ion-item>
             <ion-input label="Título" labelPlacement="stacked" formControlName="titulo"
@@ -105,25 +80,17 @@ import { SeguimientoService } from '../core/seguimiento.service';
         </ion-note>
 
         <ion-button expand="block" type="submit" [disabled]="form.invalid || guardando()">
-          {{ idOrigen ? 'Crear nuevo intento' : 'Guardar reto' }}
+          Guardar reto
         </ion-button>
       </form>
     </ion-content>
   `,
 })
-export class RetoFormPage implements OnInit {
+export class RetoFormPage {
   private readonly api = inject(RetosApi);
   private readonly seguimiento = inject(SeguimientoService);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastController);
-  private readonly destroyRef = inject(DestroyRef);
-
-  protected readonly idOrigen = inject(ActivatedRoute).snapshot.paramMap.get('id');
-  protected readonly rutaRegreso = this.idOrigen ? '/retos/' + this.idOrigen : '/retos';
-  protected readonly iconoRepetir = repeatOutline;
-  protected readonly cargandoOrigen = signal(!!this.idOrigen);
-  protected readonly tituloOrigen = signal<string | null>(null);
-  protected readonly errorOrigen = signal<string | null>(null);
 
   protected readonly guardando = signal(false);
 
@@ -138,24 +105,7 @@ export class RetoFormPage implements OnInit {
     estado: new FormControl<EstadoReto>('EN_CURSO', { nonNullable: true }),
   });
 
-  ngOnInit(): void {
-    if (!this.idOrigen) return;
-    this.api.obtenerReto(Number(this.idOrigen)).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (origen) => {
-        const datos = prepararCopia(origen, hoyIso());
-        this.form.patchValue({ ...datos, fecha_fin: datos.fecha_fin ?? '' });
-        this.tituloOrigen.set(origen.titulo);
-        this.cargandoOrigen.set(false);
-      },
-      error: (error) => {
-        this.errorOrigen.set(mensajeError(error));
-        this.cargandoOrigen.set(false);
-      },
-    });
-  }
-
   protected guardar(): void {
-    if (this.guardando() || this.cargandoOrigen() || this.errorOrigen()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

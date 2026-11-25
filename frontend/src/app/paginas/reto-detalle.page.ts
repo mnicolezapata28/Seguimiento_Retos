@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import {
   IonBackButton,
   IonBadge,
@@ -15,7 +15,6 @@ import {
   IonCardTitle,
   IonContent,
   IonHeader,
-  IonIcon,
   IonInput,
   IonItem,
   IonLabel,
@@ -30,7 +29,6 @@ import {
   IonToolbar,
   ToastController,
 } from '@ionic/angular';
-import { repeatOutline } from 'ionicons/icons';
 import { BehaviorSubject, catchError, of, switchMap } from 'rxjs';
 
 import { ETIQUETA_ESTADO } from '../core/modelos';
@@ -43,6 +41,7 @@ import {
   hoyIso,
 } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
+import { TarjetaProgresoComponent } from './tarjeta-progreso.component';
 
 @Component({
   selector: 'app-reto-detalle',
@@ -50,14 +49,11 @@ import { SeguimientoService } from '../core/seguimiento.service';
     AsyncPipe, ReactiveFormsModule, IonBackButton, IonBadge, IonButton, IonButtons, IonCard,
     IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
     IonInput, IonItem, IonLabel, IonList, IonNote, IonProgressBar, IonRange, IonSegment,
-    IonSegmentButton, IonText, IonTitle, IonToolbar, IonIcon, RouterLink,
+    IonSegmentButton, IonText, IonTitle, IonToolbar, TarjetaProgresoComponent,
   ],
   styles: `
     .semana-actual { --background: rgba(var(--ion-color-primary-rgb), 0.09); }
     ion-progress-bar { margin-top: 6px; }
-    .repetir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: rgba(var(--ion-color-primary-rgb), .07); padding: 8px 12px; }
-    .repetir p { flex: 1 1 130px; margin: 0; }
   `,
   template: `
     <ion-header>
@@ -70,7 +66,8 @@ import { SeguimientoService } from '../core/seguimiento.service';
     </ion-header>
 
     <ion-content class="ion-padding">
-      @if (reto$ | async; as reto) {
+      @let reto = reto$ | async;
+      @if (reto) {
         <ion-card>
           <ion-card-header>
             <ion-card-title>{{ reto.titulo }}</ion-card-title>
@@ -81,13 +78,6 @@ import { SeguimientoService } from '../core/seguimiento.service';
           @if (reto.descripcion) {
             <ion-card-content>{{ reto.descripcion }}</ion-card-content>
           }
-          <div class="repetir">
-            <p>Usa este reto para empezar otro intento.</p>
-            <ion-button size="small" [routerLink]="['/retos', reto.id, 'repetir']">
-              <ion-icon slot="start" [icon]="iconoRepetir" aria-hidden="true"></ion-icon>
-              Repetir reto
-            </ion-button>
-          </div>
         </ion-card>
       } @else {
         <ion-text color="medium"><p>Cargando reto…</p></ion-text>
@@ -96,6 +86,7 @@ import { SeguimientoService } from '../core/seguimiento.service';
       <ion-segment [value]="vista()" (ionChange)="vista.set($any($event).detail.value)">
         <ion-segment-button value="semanas"><ion-label>Semanas</ion-label></ion-segment-button>
         <ion-segment-button value="avances"><ion-label>Avances</ion-label></ion-segment-button>
+        <ion-segment-button value="resumen"><ion-label>Resumen</ion-label></ion-segment-button>
       </ion-segment>
 
       @if (vista() === 'semanas') {
@@ -136,6 +127,10 @@ import { SeguimientoService } from '../core/seguimiento.service';
               </ion-item>
             }
           </ion-list>
+        }
+      } @else if (vista() === 'resumen') {
+        @if (reto && (semanas$ | async); as semanas) {
+          <app-tarjeta-progreso [titulo]="reto.titulo" [semanas]="semanas"></app-tarjeta-progreso>
         }
       } @else {
         <form [formGroup]="formAvance" (ngSubmit)="guardarAvance()">
@@ -183,8 +178,7 @@ export class RetoDetallePage {
   protected readonly etiqueta = ETIQUETA_SEMAFORO;
   protected readonly color = COLOR_SEMAFORO;
   protected readonly fechaCorta = fechaCorta;
-  protected readonly iconoRepetir = repeatOutline;
-  protected readonly vista = signal<'semanas' | 'avances'>('semanas');
+  protected readonly vista = signal<'semanas' | 'avances' | 'resumen'>('semanas');
 
   protected readonly reto$ = this.api.obtenerReto(this.id).pipe(catchError(() => of(null)));
   protected readonly semanas$ = this.seguimiento.semanasDeReto$(this.id);

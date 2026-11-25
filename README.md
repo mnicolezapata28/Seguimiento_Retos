@@ -2,30 +2,29 @@
 
 Aplicación de seguimiento semanal con Ionic, Angular y Capacitor. Django y MySQL gestionan los retos, las tareas semanales y la bitácora.
 
-## Funcionalidad propia · Repetir reto
+## Funcionalidad propia · Tarjeta de progreso
 
-**Repetir reto** permite retomar una meta sin volver a escribirla. El formulario copia el título y la descripción y propone comenzar hoy. Si el reto original tenía fecha de fin, sugiere una nueva con la misma duración. La idea se inspira en la función de duplicar tareas de Todoist. [Documentación de Todoist](https://www.todoist.com/es/help/todoist/features/introduction-to-tasks-080OAXric)
+La **Tarjeta de progreso** prepara un resumen del reto para mostrarlo o compartirlo. Reúne el nombre, las fechas, el porcentaje y el estado de la semana que elijas. Se inspira en los resúmenes de actividad que se pueden compartir desde Strava. [Documentación de Strava](https://support.strava.com/en-us/articles/15401840-sharing-your-strava-activities)
 
-1. Abre un reto y pulsa **Repetir reto**.
-2. Revisa la tarjeta con el reto de origen. Edita el nombre y las fechas del nuevo intento si lo necesitas.
-3. Pulsa **Crear nuevo intento**. Se abre un reto con sus propias semanas, que comienzan al 0 %, y una bitácora vacía.
+1. Abre un reto y toca **Resumen**.
+2. Elige la semana que quieres mostrar. La tarjeta se actualiza con el avance registrado en esa semana.
+3. Pulsa **Copiar resumen**. Puedes pegar el texto en un mensaje o en un informe.
 
-Por ejemplo, puedes repetir «Plan de lectura semanal» y cambiarle el nombre a «Plan de lectura de diciembre». Conservas la descripción y puedes registrar el avance de cada intento por separado.
+Por ejemplo, elige la semana 7 de «Plan de lectura semanal». La tarjeta muestra **50 %**, las fechas del 16 al 22 de noviembre y el estado **Incompleta**.
 
 ### Archivos modificados
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) y [`app.routes.ts`](frontend/src/app/app.routes.ts) | Añaden el botón y la ruta de repetición. |
-| [`reto-form.page.ts`](frontend/src/app/paginas/reto-form.page.ts) | Carga el reto de origen y reutiliza el formulario para crear el nuevo intento. |
-| [`repetir-reto.ts`](frontend/src/app/core/repetir-reto.ts) | Prepara el nombre, la descripción y las fechas sugeridas. |
-| [`repetir-reto.spec.ts`](frontend/src/app/core/repetir-reto.spec.ts) | Prueba la duración entre meses, las fechas opcionales y el límite del título. |
+| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Añade **Resumen** y entrega el reto y su seguimiento semanal a la tarjeta. |
+| [`tarjeta-progreso.component.ts`](frontend/src/app/paginas/tarjeta-progreso.component.ts) | Muestra la tarjeta, permite elegir la semana y copia el resumen. |
+| [`resumen-reto.ts`](frontend/src/app/core/resumen-reto.ts) y [`resumen-reto.spec.ts`](frontend/src/app/core/resumen-reto.spec.ts) | Formatean y prueban el texto que llega al portapapeles. |
 
 ### Capturas
 
 | Web | Android · Pixel 6 |
 | --- | --- |
-| ![Formulario del nuevo intento en la web](documentacion/evidencias/frontend/08-repetir-web.png) | ![Formulario del nuevo intento en Android](documentacion/evidencias/frontend/08-repetir-android.png) |
+| ![Tarjeta y copia del resumen en la web](documentacion/evidencias/frontend/08-resumen-web.png) | ![Tarjeta y copia del resumen en Android](documentacion/evidencias/frontend/08-resumen-android.png) |
 
 ## Ejecutar y comprobar
 
@@ -51,4 +50,4 @@ npm.cmd test -- --watch=false
 npx.cmd cap sync android
 ```
 
-La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba de **Repetir reto**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
+La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba de la **Tarjeta de progreso**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)

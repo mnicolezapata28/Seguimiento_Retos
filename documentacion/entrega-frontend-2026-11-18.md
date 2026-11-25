@@ -18,9 +18,9 @@ El 24 de noviembre se reprodujo el cierre en el Pixel 6 con el reto «Leer 10 li
 
 ## Funcionalidad propia · 24 de noviembre de 2026
 
-En **Repetir reto**, el estudiante toma un reto existente como punto de partida. El formulario rellena el título, la descripción y las fechas sugeridas. Al guardarlo, Django crea otro reto con semanas al 0 % y una bitácora vacía.
+En **Resumen**, el estudiante elige una semana y obtiene una tarjeta con el nombre del reto, las fechas, el porcentaje y el estado. El botón **Copiar resumen** prepara esos datos como texto para pegarlos en un informe o mensaje.
 
-Pasaron las cinco pruebas de Django de la guía y siete en total. Angular compiló y pasaron diez pruebas, incluidas dos sobre el nuevo intento. El flujo se comprobó en la web y en el Pixel 6 con «Plan de lectura semanal». [Captura web](evidencias/frontend/08-repetir-web.png) · [Captura Android](evidencias/frontend/08-repetir-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--repetir-reto)
+Pasaron las cinco pruebas de Django de la guía y siete en total. Angular compiló y pasaron nueve pruebas, incluida la del texto copiado. En la web y el Pixel 6 se eligió la semana 7 de «Plan de lectura semanal» y se copió el resumen del 50 %. [Captura web](evidencias/frontend/08-resumen-web.png) · [Captura Android](evidencias/frontend/08-resumen-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--tarjeta-de-progreso)
 
 ## Flujos reactivos
 
