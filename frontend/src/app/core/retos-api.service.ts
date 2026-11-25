@@ -19,6 +19,10 @@ export class RetosApi {
     return this.http.get<Reto>(`${this.base}/retos/${id}/`);
   }
 
+  guardarPlanB(id: number, plan: string): Observable<Reto> {
+    return this.http.patch<Reto>(`${this.base}/retos/${id}/`, { plan_b: plan });
+  }
+
   crearReto(datos: NuevoReto): Observable<Reto> {
     return this.http.post<Reto>(`${this.base}/retos/`, datos);
   }

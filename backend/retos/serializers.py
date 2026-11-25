@@ -28,7 +28,7 @@ class RetoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Reto
         fields = [
-            'id', 'titulo', 'descripcion', 'fecha_inicio', 'fecha_fin',
+            'id', 'titulo', 'descripcion', 'plan_b', 'fecha_inicio', 'fecha_fin',
             'estado', 'total_avances', 'creado', 'actualizado',
         ]
         read_only_fields = ['creado', 'actualizado']

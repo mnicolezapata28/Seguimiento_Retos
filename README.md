@@ -26,6 +26,27 @@ Por ejemplo, elige la semana 7 de «Plan de lectura semanal». La tarjeta muestr
 | --- | --- |
 | ![Tarjeta y copia del resumen en la web](documentacion/evidencias/frontend/08-resumen-web.png) | ![Tarjeta y copia del resumen en Android](documentacion/evidencias/frontend/08-resumen-android.png) |
 
+## Funcionalidad propia · Plan B
+
+Cada reto puede guardar una alternativa más pequeña para los días difíciles. Por ejemplo, «Si hoy no puedo leer un capítulo, leo cinco páginas».
+
+1. Abre un reto, toca **Plan B**, escribe tu alternativa y pulsa **Guardar Plan B**.
+2. Cuando hagas esa alternativa, pulsa **Usar Plan B**. La app coloca el texto en **Avances**.
+3. Revisa la nota y el porcentaje que registras. Pulsa **Registrar avance** para añadirla a la bitácora.
+
+El Plan B se guarda con el reto en MySQL y está disponible en web y Android. Así puedes tener una alternativa distinta para cada reto y registrar lo que realmente hiciste.
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| [`plan-b.component.ts`](frontend/src/app/paginas/plan-b.component.ts) y [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Editan la alternativa y la llevan al formulario de avances. |
+| [`modelos.ts`](frontend/src/app/core/modelos.ts) y [`retos-api.service.ts`](frontend/src/app/core/retos-api.service.ts) | Leen y guardan `plan_b` en la API del reto. |
+| [`models.py`](backend/retos/models.py), [`serializers.py`](backend/retos/serializers.py) y [`0004_reto_plan_b.py`](backend/retos/migrations/0004_reto_plan_b.py) | Guardan y validan el Plan B de cada reto. |
+| [`test_plan_b.py`](backend/retos/test_plan_b.py) | Verifica el guardado, el límite de longitud y la separación entre retos. |
+
+| Web | Android · Pixel 6 |
+| --- | --- |
+| ![Alternativa guardada en la web](documentacion/evidencias/frontend/09-plan-b-web.png) | ![Alternativa visible en Android](documentacion/evidencias/frontend/09-plan-b-android.png) |
+
 ## Ejecutar y comprobar
 
 Desde `backend`, con MySQL iniciado y el entorno del proyecto configurado:
@@ -50,4 +71,4 @@ npm.cmd test -- --watch=false
 npx.cmd cap sync android
 ```
 
-La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba de la **Tarjeta de progreso**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
+La guía base quedó en el commit `a3e3524`. El informe reúne las evidencias de la guía, la **Tarjeta de progreso** y **Plan B**. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)

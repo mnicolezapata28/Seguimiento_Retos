@@ -10,6 +10,7 @@ class Reto(models.Model):
 
     titulo = models.CharField(max_length=150)
     descripcion = models.TextField(blank=True)
+    plan_b = models.CharField(max_length=200, blank=True, default='')
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField(null=True, blank=True)
     estado = models.CharField(

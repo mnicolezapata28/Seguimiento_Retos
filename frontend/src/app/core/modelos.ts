@@ -10,6 +10,7 @@ export interface Reto {
   id: number;
   titulo: string;
   descripcion: string;
+  plan_b: string;
   fecha_inicio: string; // 'AAAA-MM-DD'
   fecha_fin: string | null;
   estado: EstadoReto;
