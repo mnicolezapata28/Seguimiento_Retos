@@ -2,30 +2,30 @@
 
 Aplicación de seguimiento semanal con Ionic, Angular y Capacitor. Django y MySQL gestionan los retos, las tareas semanales y la bitácora.
 
-## Funcionalidad propia · Simulador de recuperación semanal
+## Funcionalidad propia · Ruleta de microacciones
 
-El simulador ayuda a planificar cómo llegar al 100 % antes del cierre. Toma el avance registrado de la semana en curso y permite elegir las fechas en las que se puede trabajar. Calcula el ritmo mínimo en puntos porcentuales por día y actualiza el cierre previsto, los puntos faltantes y la ruta día por día al cambiar el ritmo de prueba.
+La ruleta ayuda a empezar cuando cuesta decidir qué hacer con un reto. Sortea una de tres acciones, **Divide**, **Desbloquea** o **Actúa**, y ofrece un minuto para completarla. El resultado se puede pasar al formulario de la bitácora y guardar como avance.
 
-1. Abre un reto y selecciona **Simulador**.
-2. Toca las fechas para incluirlas o excluirlas. Los botones rellenos indican los días disponibles.
-3. Ajusta **Ritmo de prueba** para comparar escenarios. **Usar ritmo mínimo** recupera el cálculo automático.
+1. Abre un reto, selecciona **Ruleta** y toca **Girar ruleta**.
+2. Lee la acción y toca **Iniciar 1 minuto**. Puedes finalizar antes con **Terminé**.
+3. Escribe qué lograste, toca **Pasar a la bitácora** y revisa los datos antes de registrar el avance.
 
-Por ejemplo, si la semana está al 0 % y quedan dos días disponibles, el ritmo mínimo es de 50 puntos por día. Con 30 puntos por día, la ruta muestra 30 % al terminar el primer día y 60 % al terminar el segundo. Faltan 40 puntos para cumplir la meta. Los escenarios son temporales y el porcentaje registrado se sigue gestionando en **Semanas**.
+Por ejemplo, en «Leer 10 libros», **Divide** propone escribir tres pasos pequeños. Puedes elegir leer cinco páginas hoy y llevar esa nota a la bitácora.
 
 ### Archivos modificados
 
 | Archivo | Responsabilidad |
 | --- | --- |
-| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Incorpora la pestaña **Simulador** y toma la semana activa del flujo de seguimiento. |
-| [`simulador-semanal.component.ts`](frontend/src/app/paginas/simulador-semanal.component.ts) | Presenta las fechas, los controles y la ruta diaria con señales de Angular. |
-| [`proyeccion-semanal.ts`](frontend/src/app/core/proyeccion-semanal.ts) | Calcula el ritmo mínimo, el avance acumulado, el cierre previsto y los puntos faltantes. |
-| [`proyeccion-semanal.spec.ts`](frontend/src/app/core/proyeccion-semanal.spec.ts) | Prueba la acumulación diaria, el redondeo, el último día, el ritmo insuficiente y la ausencia de días disponibles. |
+| [`reto-detalle.page.ts`](frontend/src/app/paginas/reto-detalle.page.ts) | Incorpora **Ruleta** y transfiere el resultado al formulario de avances. |
+| [`ruleta-microacciones.component.ts`](frontend/src/app/paginas/ruleta-microacciones.component.ts) | Presenta el sorteo, la animación y la cuenta regresiva de un minuto. |
+| [`microaccion.ts`](frontend/src/app/core/microaccion.ts) | Calcula el giro de la rueda y los segundos restantes. |
+| [`microaccion.spec.ts`](frontend/src/app/core/microaccion.spec.ts) | Verifica la alineación de la rueda con la flecha y la cuenta regresiva. |
 
 ### Capturas
 
 | Web | Android · Pixel 6 |
 | --- | --- |
-| ![Simulador abierto en la versión web](documentacion/evidencias/frontend/08-simulador-web.png) | ![Simulador abierto en la aplicación Android](documentacion/evidencias/frontend/08-simulador-android.png) |
+| ![Ruleta y cuenta regresiva en la web](documentacion/evidencias/frontend/08-ruleta-web.png) | ![Ruleta y cuenta regresiva en Android](documentacion/evidencias/frontend/08-ruleta-android.png) |
 
 ## Ejecutar y comprobar
 
@@ -50,4 +50,4 @@ npm.cmd test -- --watch=false
 npx.cmd cap sync android
 ```
 
-La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba del simulador. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
+La guía base quedó en el commit `a3e3524`. El informe reúne las cinco evidencias de la guía y la prueba de la ruleta. [Informe de evidencias](documentacion/entrega-frontend-2026-11-18.md)
