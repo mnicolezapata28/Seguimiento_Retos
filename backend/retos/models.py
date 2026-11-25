@@ -68,3 +68,17 @@ class TareaSemanal(models.Model):
 
     def __str__(self):
         return f'{self.reto} - semana {self.semana}'
+
+
+class SelloReto(models.Model):
+    class Codigo(models.TextChoices):
+        PRIMER_AVANCE = 'primer-avance', 'Primer paso'
+        MITAD = 'mitad', 'Mitad del camino'
+        SEMANA_COMPLETA = 'semana-completa', 'Semana completa'
+
+    reto = models.ForeignKey(Reto, on_delete=models.CASCADE, related_name='sellos')
+    codigo = models.CharField(max_length=20, choices=Codigo.choices)
+    obtenido = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['reto', 'codigo'], name='sello_unico_por_reto')]

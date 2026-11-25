@@ -1,7 +1,18 @@
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import Avance, Reto, TareaSemanal
+from .models import Avance, Reto, SelloReto, TareaSemanal
+
+
+class ColeccionarSelloSerializer(serializers.Serializer):
+    codigo = serializers.ChoiceField(choices=SelloReto.Codigo.choices)
+
+
+class SelloPasaporteSerializer(ColeccionarSelloSerializer):
+    nombre = serializers.CharField()
+    requisito = serializers.CharField()
+    coleccionado = serializers.BooleanField()
+    desbloqueado = serializers.BooleanField()
 
 
 class AvanceSerializer(serializers.ModelSerializer):

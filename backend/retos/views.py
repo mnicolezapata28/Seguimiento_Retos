@@ -4,9 +4,13 @@ from rest_framework import mixins, serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
-from .models import Avance, Reto, TareaSemanal
+from .models import Avance, Reto, SelloReto, TareaSemanal
+from .pasaporte import pasaporte_del_reto
 from .semanas import crear_tareas_semanales
-from .serializers import AvanceSerializer, RetoSerializer, TareaSemanalSerializer
+from .serializers import (
+    AvanceSerializer, ColeccionarSelloSerializer, RetoSerializer, SelloPasaporteSerializer,
+    TareaSemanalSerializer,
+)
 
 
 class RetoViewSet(viewsets.ModelViewSet):
@@ -32,6 +36,24 @@ class RetoViewSet(viewsets.ModelViewSet):
         """Crea las semanas que falten (útil para retos creados antes de esta guía)."""
         creadas = crear_tareas_semanales(self.get_object())
         return Response({'creadas': creadas}, status=status.HTTP_200_OK)
+
+    @extend_schema(responses=SelloPasaporteSerializer(many=True))
+    @action(detail=True, methods=['get'])
+    def pasaporte(self, request, pk=None):
+        return Response(pasaporte_del_reto(self.get_object()))
+
+    @extend_schema(request=ColeccionarSelloSerializer, responses=SelloPasaporteSerializer(many=True))
+    @pasaporte.mapping.post
+    def coleccionar_sello(self, request, pk=None):
+        reto = self.get_object()
+        datos = ColeccionarSelloSerializer(data=request.data)
+        datos.is_valid(raise_exception=True)
+        codigo = datos.validated_data['codigo']
+        sello = next(s for s in pasaporte_del_reto(reto) if s['codigo'] == codigo)
+        if not sello['desbloqueado']:
+            raise serializers.ValidationError({'codigo': 'Todavía no cumples el requisito de este sello.'})
+        SelloReto.objects.get_or_create(reto=reto, codigo=codigo)
+        return Response(pasaporte_del_reto(reto))
 
 
 class AvanceViewSet(viewsets.ModelViewSet):

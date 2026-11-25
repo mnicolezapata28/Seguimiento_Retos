@@ -41,7 +41,7 @@ import {
   hoyIso,
 } from '../core/semaforo';
 import { SeguimientoService } from '../core/seguimiento.service';
-import { RuletaMicroaccionesComponent } from './ruleta-microacciones.component';
+import { PasaporteLogrosComponent } from './pasaporte-logros.component';
 
 @Component({
   selector: 'app-reto-detalle',
@@ -49,7 +49,7 @@ import { RuletaMicroaccionesComponent } from './ruleta-microacciones.component';
     AsyncPipe, ReactiveFormsModule, IonBackButton, IonBadge, IonButton, IonButtons, IonCard,
     IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent, IonHeader,
     IonInput, IonItem, IonLabel, IonList, IonNote, IonProgressBar, IonRange, IonSegment,
-    IonSegmentButton, IonText, IonTitle, IonToolbar, RuletaMicroaccionesComponent,
+    IonSegmentButton, IonText, IonTitle, IonToolbar, PasaporteLogrosComponent,
   ],
   styles: `
     .semana-actual { --background: rgba(var(--ion-color-primary-rgb), 0.09); }
@@ -85,7 +85,7 @@ import { RuletaMicroaccionesComponent } from './ruleta-microacciones.component';
       <ion-segment [value]="vista()" (ionChange)="vista.set($any($event).detail.value)">
         <ion-segment-button value="semanas"><ion-label>Semanas</ion-label></ion-segment-button>
         <ion-segment-button value="avances"><ion-label>Avances</ion-label></ion-segment-button>
-        <ion-segment-button value="ruleta"><ion-label>Ruleta</ion-label></ion-segment-button>
+        <ion-segment-button value="sellos"><ion-label>Sellos</ion-label></ion-segment-button>
       </ion-segment>
 
       @if (vista() === 'semanas') {
@@ -127,8 +127,8 @@ import { RuletaMicroaccionesComponent } from './ruleta-microacciones.component';
             }
           </ion-list>
         }
-      } @else if (vista() === 'ruleta') {
-        <app-ruleta-microacciones (completar)="prepararMicroaccion($event)"></app-ruleta-microacciones>
+      } @else if (vista() === 'sellos') {
+        <app-pasaporte-logros [retoId]="id"></app-pasaporte-logros>
       } @else {
         <form [formGroup]="formAvance" (ngSubmit)="guardarAvance()">
           <ion-list>
@@ -169,13 +169,13 @@ export class RetoDetallePage {
   private readonly api = inject(RetosApi);
   private readonly seguimiento = inject(SeguimientoService);
   private readonly toast = inject(ToastController);
-  private readonly id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
+  protected readonly id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
 
   protected readonly etiquetaEstado = ETIQUETA_ESTADO;
   protected readonly etiqueta = ETIQUETA_SEMAFORO;
   protected readonly color = COLOR_SEMAFORO;
   protected readonly fechaCorta = fechaCorta;
-  protected readonly vista = signal<'semanas' | 'avances' | 'ruleta'>('semanas');
+  protected readonly vista = signal<'semanas' | 'avances' | 'sellos'>('semanas');
 
   protected readonly reto$ = this.api.obtenerReto(this.id).pipe(catchError(() => of(null)));
   protected readonly semanas$ = this.seguimiento.semanasDeReto$(this.id);
@@ -227,11 +227,6 @@ export class RetoDetallePage {
         },
         error: (e) => void this.mostrar(mensajeError(e), 'danger'),
       });
-  }
-
-  protected prepararMicroaccion(descripcion: string): void {
-    this.formAvance.controls.descripcion.setValue(descripcion);
-    this.vista.set('avances');
   }
 
   private async mostrar(mensaje: string, color: 'success' | 'danger'): Promise<void> {

@@ -18,9 +18,9 @@ El 24 de noviembre se reprodujo el cierre en el Pixel 6 con el reto «Leer 10 li
 
 ## Funcionalidad propia · 24 de noviembre de 2026
 
-En **Ruleta**, el estudiante sortea una microacción para su reto. Puede dividirlo en pasos, identificar un bloqueo y su solución, o realizar un paso que pueda empezar de inmediato. La cuenta regresiva dura un minuto y el resultado se puede trasladar al formulario de la bitácora.
+En **Sellos**, el estudiante colecciona logros al registrar un primer avance, llegar al 50 % o alcanzar el 100 % en una semana. El sello queda guardado en MySQL y se puede consultar desde web y Android.
 
-La compilación de Angular terminó y pasaron 10 pruebas, incluidas dos sobre el giro y la cuenta regresiva. Se comprobó el flujo en la web y en la APK instalada en el Pixel 6. [Captura web](evidencias/frontend/08-ruleta-web.png) · [Captura Android](evidencias/frontend/08-ruleta-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--ruleta-de-microacciones)
+Pasaron las cinco pruebas de Django de la guía y dos del pasaporte. Angular compiló y pasaron sus ocho pruebas. En el ejemplo se coleccionó **Primer paso** en la web y se comprobó que aparecía en Android. Desde el Pixel 6 se añadió **Mitad del camino**. [Captura web](evidencias/frontend/08-pasaporte-web.png) · [Captura Android](evidencias/frontend/08-pasaporte-android.png) · [Propósito y archivos modificados](../README.md#funcionalidad-propia--pasaporte-de-logros)
 
 ## Flujos reactivos
 
