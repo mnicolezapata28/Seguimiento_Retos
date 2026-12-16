@@ -56,6 +56,7 @@ import { ETIQUETA_SEMAFORO, SemanaEvaluada, fechaCorta } from '../core/semaforo'
   `,
 })
 export class TarjetaProgresoComponent {
+  // El detalle del reto entrega el título y los datos semanales que ya consultó.
   readonly titulo = input.required<string>();
   readonly semanas = input.required<SemanaEvaluada[]>();
   private readonly seleccion = signal<number | null>(null);
@@ -65,6 +66,7 @@ export class TarjetaProgresoComponent {
   protected readonly estados = ETIQUETA_SEMAFORO;
   protected readonly mensaje = signal('');
   protected readonly textoManual = signal('');
+  // Ofrece las semanas que ya comenzaron. Al abrir la pestaña muestra la última disponible.
   protected readonly disponibles = computed(() => this.semanas().filter((semana) => semana.semaforo !== 'PENDIENTE'));
   protected readonly semana = computed(() => {
     const semanas = this.disponibles();
@@ -72,6 +74,7 @@ export class TarjetaProgresoComponent {
   });
 
   protected elegir(event: Event): void {
+    // Al cambiar el selector, Angular recalcula la semana y actualiza la tarjeta.
     this.seleccion.set(Number((event.target as HTMLSelectElement).value));
     this.mensaje.set('');
     this.textoManual.set('');
@@ -79,6 +82,7 @@ export class TarjetaProgresoComponent {
 
   protected async copiar(semana: SemanaEvaluada): Promise<void> {
     const texto = textoResumen(this.titulo(), semana);
+    // Primero intenta copiar al portapapeles. Si la copia falla, ofrece el texto para copiarlo a mano.
     try {
       await navigator.clipboard.writeText(texto);
     } catch {

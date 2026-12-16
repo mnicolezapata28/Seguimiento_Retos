@@ -1,5 +1,6 @@
 import { ETIQUETA_SEMAFORO, SemanaEvaluada, fechaCorta } from './semaforo';
 
+// Prepara tres líneas de texto para pegar en un mensaje o en un informe.
 export function textoResumen(titulo: string, semana: SemanaEvaluada): string {
   return [
     `Reto: ${titulo}`,

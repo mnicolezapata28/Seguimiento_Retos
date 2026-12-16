@@ -92,6 +92,7 @@ export class RecompensasComponent implements OnInit {
   }
 
   protected cargar(): void {
+    // Al abrir Premios, consulta a Django el saldo, el premio y el estado de la moneda de hoy.
     this.aviso.set('');
     this.api.obtenerRecompensas(this.retoId()).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (estado) => this.estado.set(estado),
@@ -104,6 +105,7 @@ export class RecompensasComponent implements OnInit {
   }
 
   protected aplicar(operacion: OperacionRecompensas): void {
+    // Los tres botones envían una acción a Django: guardar el premio, ganar o canjear.
     if (this.ocupado()) return;
     this.ocupado.set(true);
     this.aviso.set('');
@@ -112,6 +114,7 @@ export class RecompensasComponent implements OnInit {
       finalize(() => this.ocupado.set(false)),
     ).subscribe({
       next: (estado) => {
+        // La pantalla se actualiza con el saldo que devuelve el servidor.
         this.estado.set(estado);
         if (operacion.accion === 'ganar') this.aviso.set('Moneda ganada.');
         if (operacion.accion === 'guardar-premio') this.aviso.set('Premio guardado.');
